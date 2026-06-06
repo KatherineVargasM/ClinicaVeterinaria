@@ -1,0 +1,59 @@
+@model ClinicaVeterinaria.Models.MascotaModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>MascotaModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="NombreMascota" class="control-label"></label>
+                <input asp-for="NombreMascota" class="form-control" />
+                <span asp-validation-for="NombreMascota" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Raza" class="control-label"></label>
+                <input asp-for="Raza" class="form-control" />
+                <span asp-validation-for="Raza" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EdadMeses" class="control-label"></label>
+                <input asp-for="EdadMeses" class="form-control" />
+                <span asp-validation-for="EdadMeses" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PropietarioModelId" class="control-label"></label>
+                <input asp-for="PropietarioModelId" class="form-control" />
+                <span asp-validation-for="PropietarioModelId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PropietarioModel" class="control-label"></label>
+                <input asp-for="PropietarioModel" class="form-control" />
+                <span asp-validation-for="PropietarioModel" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CitasMedicas" class="control-label"></label>
+                <input asp-for="CitasMedicas" class="form-control" />
+                <span asp-validation-for="CitasMedicas" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

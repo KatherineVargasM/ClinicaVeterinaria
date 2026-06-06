@@ -1,0 +1,54 @@
+@model ClinicaVeterinaria.Models.TratamientoModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>TratamientoModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="MedicamentoRecetado" class="control-label"></label>
+                <input asp-for="MedicamentoRecetado" class="form-control" />
+                <span asp-validation-for="MedicamentoRecetado" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DosisDiaria" class="control-label"></label>
+                <input asp-for="DosisDiaria" class="form-control" />
+                <span asp-validation-for="DosisDiaria" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Costo" class="control-label"></label>
+                <input asp-for="Costo" class="form-control" />
+                <span asp-validation-for="Costo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CitaMedicaModelId" class="control-label"></label>
+                <input asp-for="CitaMedicaModelId" class="form-control" />
+                <span asp-validation-for="CitaMedicaModelId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CitaMedicaModel" class="control-label"></label>
+                <input asp-for="CitaMedicaModel" class="form-control" />
+                <span asp-validation-for="CitaMedicaModel" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

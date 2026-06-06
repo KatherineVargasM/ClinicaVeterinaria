@@ -1,0 +1,66 @@
+@model ClinicaVeterinaria.Models.CitaMedicaModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>CitaMedicaModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="FechaHora" class="control-label"></label>
+                <input asp-for="FechaHora" class="form-control" />
+                <span asp-validation-for="FechaHora" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MotivoConsulta" class="control-label"></label>
+                <input asp-for="MotivoConsulta" class="form-control" />
+                <span asp-validation-for="MotivoConsulta" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MascotaModelId" class="control-label"></label>
+                <input asp-for="MascotaModelId" class="form-control" />
+                <span asp-validation-for="MascotaModelId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="VeterinarioModelId" class="control-label"></label>
+                <input asp-for="VeterinarioModelId" class="form-control" />
+                <span asp-validation-for="VeterinarioModelId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MascotaModel" class="control-label"></label>
+                <input asp-for="MascotaModel" class="form-control" />
+                <span asp-validation-for="MascotaModel" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="VeterinarioModel" class="control-label"></label>
+                <input asp-for="VeterinarioModel" class="form-control" />
+                <span asp-validation-for="VeterinarioModel" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Tratamientos" class="control-label"></label>
+                <input asp-for="Tratamientos" class="form-control" />
+                <span asp-validation-for="Tratamientos" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
