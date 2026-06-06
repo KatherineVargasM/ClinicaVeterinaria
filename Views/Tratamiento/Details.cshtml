@@ -1,52 +1,35 @@
 @model ClinicaVeterinaria.Models.TratamientoModel
-
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalles del Tratamiento";
 }
 
-<h1>Details</h1>
+<h1 class="display-5 mt-4 mb-3" style="font-family: 'Segoe UI', sans-serif; color: #2b303a; font-weight: 300;">Detalles del Tratamiento</h1>
+<hr style="border-color: #51b5ae; opacity: 0.2;" />
 
-<div>
-    <h4>TratamientoModel</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MedicamentoRecetado)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MedicamentoRecetado)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DosisDiaria)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DosisDiaria)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Costo)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Costo)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CitaMedicaModelId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CitaMedicaModelId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CitaMedicaModel)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CitaMedicaModel)
-        </dd>
-    </dl>
+<div class="mt-4" style="font-family: 'Segoe UI', sans-serif; max-width: 700px;">
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Medicamento Recetado</div>
+        <div class="col-sm-8">@Model.MedicamentoRecetado</div>
+    </div>
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Dosis Diaria</div>
+        <div class="col-sm-8">@Model.DosisDiaria</div>
+    </div>
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Costo</div>
+        <div class="col-sm-8">@Model.Costo.ToString("C")</div>
+    </div>
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Mascota</div>
+        <div class="col-sm-8">@Model.CitaMedicaModel?.MascotaModel?.NombreMascota</div>
+    </div>
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Fecha de Cita</div>
+        <div class="col-sm-8">@Model.CitaMedicaModel?.FechaHora.ToString("g")</div>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<div class="mt-4 mb-5" style="font-family: 'Segoe UI', sans-serif;">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn" style="background-color: #ffe8d6; color: #a75d00; font-weight: 500; border-radius: 6px; padding: 8px 24px; margin-right: 8px;">Editar</a>
+    <a asp-action="Index" class="btn" style="background-color: #e9ecef; color: #495057; font-weight: 500; border-radius: 6px; padding: 8px 24px;">Regresar</a>
 </div>

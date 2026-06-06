@@ -1,59 +1,41 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - ClinicaVeterinaria</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - Clínica Veterinaria</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/ClinicaVeterinaria.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body style="font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa;">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ClinicaVeterinaria</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-sm navbar-light border-bottom mb-4" style="background-color: #f0f9f8; box-shadow: 0 2px 8px rgba(81, 181, 174, 0.12); padding: 12px 0;">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index" style="font-weight: 700; color: #3b8a84; font-size: 1.25rem;">
+                    Clínica Veterinaria
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Veterinario" asp-action="Index">Veterinarios</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Propietario" asp-action="Index">Propietarios</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Mascota" asp-action="Index">Mascotas</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="CitaMedica" asp-action="Index">Citas Médicas</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Tratamiento" asp-action="Index">Tratamientos</a>
-                            </li>
+                    <ul class="navbar-nav flex-grow-1 align-items-center">
+                        <li class="nav-item mx-2"><a class="nav-link" asp-controller="Veterinario" asp-action="Index">Veterinarios</a></li>
+                        <li class="nav-item mx-2"><a class="nav-link" asp-controller="Propietario" asp-action="Index">Propietarios</a></li>
+                        <li class="nav-item mx-2"><a class="nav-link" asp-controller="Mascota" asp-action="Index">Mascotas</a></li>
+                        <li class="nav-item mx-2"><a class="nav-link" asp-controller="CitaMedica" asp-action="Index">Citas</a></li>
+                        <li class="nav-item mx-2"><a class="nav-link" asp-controller="Tratamiento" asp-action="Index">Tratamientos</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - ClinicaVeterinaria - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

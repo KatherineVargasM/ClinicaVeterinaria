@@ -1,58 +1,36 @@
 @model ClinicaVeterinaria.Models.PropietarioModel
-
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Eliminar Propietario";
 }
 
-<h1>Delete</h1>
+<h1 class="display-5 mt-4 mb-3" style="font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; color: #dc3545; font-weight: 300; letter-spacing: -0.5px;">
+    ¿Seguro que desea eliminar este propietario?
+</h1>
+<hr style="border-color: #dc3545; opacity: 0.2;" />
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>ClinicaVeterinaria.Models.PropietarioModel</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nombre)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nombre)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Telefono)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Telefono)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Correo)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Correo)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Direccion)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Direccion)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Mascotas)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Mascotas)
-        </dd>
-    </dl>
+<div class="mt-4" style="font-family: 'Segoe UI', sans-serif; max-width: 700px;">
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Nombre</div>
+        <div class="col-sm-8" style="font-weight: bold; color: #212529;">@Model.Nombre</div>
+    </div>
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Teléfono</div>
+        <div class="col-sm-8">@Model.Telefono</div>
+    </div>
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Correo</div>
+        <div class="col-sm-8">@Model.Correo</div>
+    </div>
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Dirección</div>
+        <div class="col-sm-8">@Model.Direccion</div>
+    </div>
+</div>
+
+<div class="mt-4 mb-5" style="font-family: 'Segoe UI', sans-serif;">
     <form asp-action="Delete">
         <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
+        <input type="submit" value="Eliminar" class="btn" style="background-color: #f8d7da; color: #721c24; font-weight: 500; border: 1px solid #f5c6cb; border-radius: 6px; padding: 8px 24px; margin-right: 8px;" />
+        <a asp-action="Index" class="btn" style="background-color: #e9ecef; color: #495057; font-weight: 500; padding: 8px 24px; border-radius: 6px; border: 1px solid #dee2e6;">Cancelar</a>
     </form>
 </div>

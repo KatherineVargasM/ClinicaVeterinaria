@@ -1,8 +1,8 @@
-
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using ClinicaVeterinaria.Models;
 using ClinicaVeterinaria.Data;
+using ClinicaVeterinaria.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 public class CitaMedicaController : Controller
 {
@@ -13,137 +13,121 @@ public class CitaMedicaController : Controller
         _context = context;
     }
 
-    // GET: CITAMEDICAMODELS
-    public async Task<IActionResult> Index()    
+    // GET: CitaMedica
+    public async Task<IActionResult> Index()
     {
-        return View(await _context.CitasMedicas.ToListAsync());
+        var citas = _context.CitasMedicas.Include(c => c.MascotaModel).Include(c => c.VeterinarioModel);
+        return View(await citas.ToListAsync());
     }
 
-    // GET: CITAMEDICAMODELS/Details/5
+    // GET: CitaMedica/Details/5
     public async Task<IActionResult> Details(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
 
-        var citamedicamodel = await _context.CitasMedicas
+        var cita = await _context.CitasMedicas
+            .Include(c => c.MascotaModel)
+            .Include(c => c.VeterinarioModel)
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (citamedicamodel == null)
-        {
-            return NotFound();
-        }
 
-        return View(citamedicamodel);
+        if (cita == null) return NotFound();
+
+        return View(cita);
     }
 
-    // GET: CITAMEDICAMODELS/Create
+    // GET: CitaMedica/Create
     public IActionResult Create()
     {
+        ViewData["MascotaModelId"] = new SelectList(_context.Mascotas, "Id", "NombreMascota");
+        ViewData["VeterinarioModelId"] = new SelectList(_context.Veterinarios, "Id", "NombreCompleto");
         return View();
     }
 
-    // POST: CITAMEDICAMODELS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: CitaMedica/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,FechaHora,MotivoConsulta,MascotaModelId,VeterinarioModelId,MascotaModel,VeterinarioModel,Tratamientos")] CitaMedicaModel citamedicamodel)
+    public async Task<IActionResult> Create([Bind("Id,FechaHora,MotivoConsulta,MascotaModelId,VeterinarioModelId,Tratamientos")] CitaMedicaModel cita)
     {
         if (ModelState.IsValid)
         {
-            _context.Add(citamedicamodel);
+            _context.Add(cita);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        return View(citamedicamodel);
+        ViewData["MascotaModelId"] = new SelectList(_context.Mascotas, "Id", "NombreMascota", cita.MascotaModelId);
+        ViewData["VeterinarioModelId"] = new SelectList(_context.Veterinarios, "Id", "NombreCompleto", cita.VeterinarioModelId);
+        return View(cita);
     }
 
-    // GET: CITAMEDICAMODELS/Edit/5
+    // GET: CitaMedica/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
+        var cita = await _context.CitasMedicas.FindAsync(id);
+        if (cita == null) return NotFound();
 
-        var citamedicamodel = await _context.CitasMedicas.FindAsync(id);
-        if (citamedicamodel == null)
-        {
-            return NotFound();
-        }
-        return View(citamedicamodel);
+        ViewData["MascotaModelId"] = new SelectList(_context.Mascotas, "Id", "NombreMascota", cita.MascotaModelId);
+        ViewData["VeterinarioModelId"] = new SelectList(_context.Veterinarios, "Id", "NombreCompleto", cita.VeterinarioModelId);
+        return View(cita);
     }
 
-    // POST: CITAMEDICAMODELS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: CitaMedica/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,FechaHora,MotivoConsulta,MascotaModelId,VeterinarioModelId,MascotaModel,VeterinarioModel,Tratamientos")] CitaMedicaModel citamedicamodel)
+    public async Task<IActionResult> Edit(int id, [Bind("Id,FechaHora,MotivoConsulta,MascotaModelId,VeterinarioModelId,Tratamientos")] CitaMedicaModel cita)
     {
-        if (id != citamedicamodel.Id)
-        {
-            return NotFound();
-        }
+        if (id != cita.Id) return NotFound();
 
         if (ModelState.IsValid)
         {
             try
             {
-                _context.Update(citamedicamodel);
+                _context.Update(cita);
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!CitaMedicaModelExists(citamedicamodel.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
+                if (!CitaMedicaModelExists(cita.Id)) return NotFound();
+                else throw;
             }
             return RedirectToAction(nameof(Index));
         }
-        return View(citamedicamodel);
+        ViewData["MascotaModelId"] = new SelectList(_context.Mascotas, "Id", "NombreMascota", cita.MascotaModelId);
+        ViewData["VeterinarioModelId"] = new SelectList(_context.Veterinarios, "Id", "NombreCompleto", cita.VeterinarioModelId);
+        return View(cita);
     }
 
-    // GET: CITAMEDICAMODELS/Delete/5
+    // GET: CitaMedica/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
 
-        var citamedicamodel = await _context.CitasMedicas
+        var cita = await _context.CitasMedicas
+            .Include(c => c.MascotaModel)
+            .Include(c => c.VeterinarioModel)
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (citamedicamodel == null)
-        {
-            return NotFound();
-        }
 
-        return View(citamedicamodel);
+        if (cita == null) return NotFound();
+
+        return View(cita);
     }
 
-    // POST: CITAMEDICAMODELS/Delete/5
+    // POST: CitaMedica/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var citamedicamodel = await _context.CitasMedicas.FindAsync(id);
-        if (citamedicamodel != null)
+        var cita = await _context.CitasMedicas.FindAsync(id);
+        if (cita != null)
         {
-            _context.CitasMedicas.Remove(citamedicamodel);
+            _context.CitasMedicas.Remove(cita);
         }
 
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool CitaMedicaModelExists(int? id)
+    private bool CitaMedicaModelExists(int id)
     {
         return _context.CitasMedicas.Any(e => e.Id == id);
     }

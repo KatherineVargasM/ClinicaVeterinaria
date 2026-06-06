@@ -1,8 +1,8 @@
-
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using ClinicaVeterinaria.Models;
 using ClinicaVeterinaria.Data;
+using ClinicaVeterinaria.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 public class MascotaController : Controller
 {
@@ -13,137 +13,116 @@ public class MascotaController : Controller
         _context = context;
     }
 
-    // GET: MASCOTAMODELS
-    public async Task<IActionResult> Index()    
+    // GET: Mascota
+    public async Task<IActionResult> Index()
     {
-        return View(await _context.Mascotas.ToListAsync());
+        var mascotas = _context.Mascotas.Include(m => m.PropietarioModel);
+        return View(await mascotas.ToListAsync());
     }
 
-    // GET: MASCOTAMODELS/Details/5
+    // GET: Mascota/Details/5
     public async Task<IActionResult> Details(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
 
-        var mascotamodel = await _context.Mascotas
+        var mascota = await _context.Mascotas
+            .Include(m => m.PropietarioModel)
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (mascotamodel == null)
-        {
-            return NotFound();
-        }
 
-        return View(mascotamodel);
+        if (mascota == null) return NotFound();
+
+        return View(mascota);
     }
 
-    // GET: MASCOTAMODELS/Create
+    // GET: Mascota/Create
     public IActionResult Create()
     {
+        ViewData["PropietarioModelId"] = new SelectList(_context.Propietarios, "Id", "Nombre");
         return View();
     }
 
-    // POST: MASCOTAMODELS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: Mascota/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,NombreMascota,Raza,EdadMeses,PropietarioModelId,PropietarioModel,CitasMedicas")] MascotaModel mascotamodel)
+    public async Task<IActionResult> Create([Bind("Id,NombreMascota,Raza,EdadMeses,PropietarioModelId")] MascotaModel mascota)
     {
         if (ModelState.IsValid)
         {
-            _context.Add(mascotamodel);
+            _context.Add(mascota);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        return View(mascotamodel);
+        ViewData["PropietarioModelId"] = new SelectList(_context.Propietarios, "Id", "Nombre", mascota.PropietarioModelId);
+        return View(mascota);
     }
 
-    // GET: MASCOTAMODELS/Edit/5
+    // GET: Mascota/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
 
-        var mascotamodel = await _context.Mascotas.FindAsync(id);
-        if (mascotamodel == null)
-        {
-            return NotFound();
-        }
-        return View(mascotamodel);
+        var mascota = await _context.Mascotas.FindAsync(id);
+        if (mascota == null) return NotFound();
+
+        ViewData["PropietarioModelId"] = new SelectList(_context.Propietarios, "Id", "Nombre", mascota.PropietarioModelId);
+        return View(mascota);
     }
 
-    // POST: MASCOTAMODELS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: Mascota/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,NombreMascota,Raza,EdadMeses,PropietarioModelId,PropietarioModel,CitasMedicas")] MascotaModel mascotamodel)
+    public async Task<IActionResult> Edit(int id, [Bind("Id,NombreMascota,Raza,EdadMeses,PropietarioModelId")] MascotaModel mascota)
     {
-        if (id != mascotamodel.Id)
-        {
-            return NotFound();
-        }
+        if (id != mascota.Id) return NotFound();
 
         if (ModelState.IsValid)
         {
             try
             {
-                _context.Update(mascotamodel);
+                _context.Update(mascota);
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!MascotaModelExists(mascotamodel.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
+                if (!MascotaModelExists(mascota.Id)) return NotFound();
+                else throw;
             }
             return RedirectToAction(nameof(Index));
         }
-        return View(mascotamodel);
+        ViewData["PropietarioModelId"] = new SelectList(_context.Propietarios, "Id", "Nombre", mascota.PropietarioModelId);
+        return View(mascota);
     }
 
-    // GET: MASCOTAMODELS/Delete/5
+    // GET: Mascota/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
 
-        var mascotamodel = await _context.Mascotas
+        var mascota = await _context.Mascotas
+            .Include(m => m.PropietarioModel)
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (mascotamodel == null)
-        {
-            return NotFound();
-        }
 
-        return View(mascotamodel);
+        if (mascota == null) return NotFound();
+
+        return View(mascota);
     }
 
-    // POST: MASCOTAMODELS/Delete/5
+    // POST: Mascota/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var mascotamodel = await _context.Mascotas.FindAsync(id);
-        if (mascotamodel != null)
+        var mascota = await _context.Mascotas.FindAsync(id);
+        if (mascota != null)
         {
-            _context.Mascotas.Remove(mascotamodel);
+            _context.Mascotas.Remove(mascota);
         }
 
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool MascotaModelExists(int? id)
+    private bool MascotaModelExists(int id)
     {
         return _context.Mascotas.Any(e => e.Id == id);
     }

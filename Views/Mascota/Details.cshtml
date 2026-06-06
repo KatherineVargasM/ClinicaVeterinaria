@@ -1,59 +1,35 @@
 @model ClinicaVeterinaria.Models.MascotaModel
-
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalles de la Mascota";
 }
 
-<h1>Details</h1>
+<h1 class="display-5 mt-4 mb-3" style="font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; color: #2b303a; font-weight: 300; letter-spacing: -0.5px;">
+    Detalles de la Mascota
+</h1>
+<hr style="border-color: #51b5ae; opacity: 0.2;" />
 
-<div>
-    <h4>MascotaModel</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NombreMascota)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NombreMascota)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Raza)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Raza)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.EdadMeses)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.EdadMeses)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PropietarioModelId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PropietarioModelId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PropietarioModel)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PropietarioModel)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CitasMedicas)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CitasMedicas)
-        </dd>
-    </dl>
+<div class="mt-4" style="font-family: 'Segoe UI', sans-serif; max-width: 700px;">
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Nombre</div>
+        <div class="col-sm-8" style="font-weight: bold; color: #212529;">@Model.NombreMascota</div>
+    </div>
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Raza</div>
+        <div class="col-sm-8">@Model.Raza</div>
+    </div>
+    <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+        <div class="col-sm-4" style="font-weight: 600; color: #495057;">Edad (meses)</div>
+        <div class="col-sm-8">@Model.EdadMeses</div>
+    </div>
+    <div class="mt-4" style="font-family: 'Segoe UI', sans-serif; max-width: 700px;">
+        <div class="row py-2" style="border-bottom: 1px solid #dee2e6;">
+            <div class="col-sm-4" style="font-weight: 600; color: #495057;">Propietario</div>
+            <div class="col-sm-8">@Model.PropietarioModel?.Nombre</div>
+        </div>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<div class="mt-4 mb-5" style="font-family: 'Segoe UI', sans-serif;">
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn" style="background-color: #ffe8d6; color: #a75d00; font-weight: 500; border: 1px solid #ffdad6; border-radius: 6px; padding: 8px 24px; margin-right: 8px;">Editar</a>
+    <a asp-action="Index" class="btn" style="background-color: #e9ecef; color: #495057; font-weight: 500; padding: 8px 24px; border-radius: 6px; border: 1px solid #dee2e6;">Regresar</a>
 </div>

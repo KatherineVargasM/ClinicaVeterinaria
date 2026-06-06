@@ -21,7 +21,7 @@ namespace ClinicaVeterinaria.Models
         public int EdadMeses { get; set; }
 
         [Required(ErrorMessage = "Debe asignar un propietario")]
-        public int PropietarioModelId { get; set; }
+        public int? PropietarioModelId { get; set; }
 
         public PropietarioModel PropietarioModel { get; set; }
         public List<CitaMedicaModel> CitasMedicas { get; set; }

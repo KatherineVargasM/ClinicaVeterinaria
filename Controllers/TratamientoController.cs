@@ -1,8 +1,8 @@
-
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using ClinicaVeterinaria.Models;
 using ClinicaVeterinaria.Data;
+using ClinicaVeterinaria.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 public class TratamientoController : Controller
 {
@@ -13,137 +13,121 @@ public class TratamientoController : Controller
         _context = context;
     }
 
-    // GET: TRATAMIENTOMODELS
-    public async Task<IActionResult> Index()    
+    // GET: Tratamiento
+    public async Task<IActionResult> Index()
     {
-        return View(await _context.Tratamientos.ToListAsync());
+        var clinicaContext = _context.Tratamientos
+            .Include(t => t.CitaMedicaModel)
+            .ThenInclude(c => c.MascotaModel);
+
+        return View(await clinicaContext.ToListAsync());
     }
 
-    // GET: TRATAMIENTOMODELS/Details/5
+    // GET: Tratamiento/Details/5
     public async Task<IActionResult> Details(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
 
-        var tratamientomodel = await _context.Tratamientos
+        var tratamiento = await _context.Tratamientos
+            .Include(t => t.CitaMedicaModel)
+            .ThenInclude(c => c.MascotaModel)
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (tratamientomodel == null)
-        {
-            return NotFound();
-        }
 
-        return View(tratamientomodel);
+        if (tratamiento == null) return NotFound();
+
+        return View(tratamiento);
     }
 
-    // GET: TRATAMIENTOMODELS/Create
+    // GET: Tratamiento/Create
     public IActionResult Create()
     {
+        ViewData["CitaMedicaModelId"] = new SelectList(_context.CitasMedicas, "Id", "FechaHora");
         return View();
     }
 
-    // POST: TRATAMIENTOMODELS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: Tratamiento/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,MedicamentoRecetado,DosisDiaria,Costo,CitaMedicaModelId,CitaMedicaModel")] TratamientoModel tratamientomodel)
+    public async Task<IActionResult> Create([Bind("Id,MedicamentoRecetado,DosisDiaria,Costo,CitaMedicaModelId")] TratamientoModel tratamiento)
     {
         if (ModelState.IsValid)
         {
-            _context.Add(tratamientomodel);
+            _context.Add(tratamiento);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        return View(tratamientomodel);
+        ViewData["CitaMedicaModelId"] = new SelectList(_context.CitasMedicas, "Id", "FechaHora", tratamiento.CitaMedicaModelId);
+        return View(tratamiento);
     }
 
-    // GET: TRATAMIENTOMODELS/Edit/5
+    // GET: Tratamiento/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
 
-        var tratamientomodel = await _context.Tratamientos.FindAsync(id);
-        if (tratamientomodel == null)
-        {
-            return NotFound();
-        }
-        return View(tratamientomodel);
+        var tratamiento = await _context.Tratamientos.FindAsync(id);
+        if (tratamiento == null) return NotFound();
+
+        ViewData["CitaMedicaModelId"] = new SelectList(_context.CitasMedicas, "Id", "FechaHora", tratamiento.CitaMedicaModelId);
+        return View(tratamiento);
     }
 
-    // POST: TRATAMIENTOMODELS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: Tratamiento/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,MedicamentoRecetado,DosisDiaria,Costo,CitaMedicaModelId,CitaMedicaModel")] TratamientoModel tratamientomodel)
+    public async Task<IActionResult> Edit(int id, [Bind("Id,MedicamentoRecetado,DosisDiaria,Costo,CitaMedicaModelId")] TratamientoModel tratamiento)
     {
-        if (id != tratamientomodel.Id)
-        {
-            return NotFound();
-        }
+        if (id != tratamiento.Id) return NotFound();
 
         if (ModelState.IsValid)
         {
             try
             {
-                _context.Update(tratamientomodel);
+                _context.Update(tratamiento);
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!TratamientoModelExists(tratamientomodel.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
+                if (!TratamientoModelExists(tratamiento.Id)) return NotFound();
+                else throw;
             }
             return RedirectToAction(nameof(Index));
         }
-        return View(tratamientomodel);
+        ViewData["CitaMedicaModelId"] = new SelectList(_context.CitasMedicas, "Id", "FechaHora", tratamiento.CitaMedicaModelId);
+        return View(tratamiento);
     }
 
-    // GET: TRATAMIENTOMODELS/Delete/5
+    // GET: Tratamiento/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
-        if (id == null)
-        {
-            return NotFound();
-        }
+        if (id == null) return NotFound();
 
-        var tratamientomodel = await _context.Tratamientos
+        var tratamiento = await _context.Tratamientos
+            .Include(t => t.CitaMedicaModel)
+            .ThenInclude(c => c.MascotaModel)
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (tratamientomodel == null)
-        {
-            return NotFound();
-        }
 
-        return View(tratamientomodel);
+        if (tratamiento == null) return NotFound();
+
+        return View(tratamiento);
     }
 
-    // POST: TRATAMIENTOMODELS/Delete/5
+    // POST: Tratamiento/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var tratamientomodel = await _context.Tratamientos.FindAsync(id);
-        if (tratamientomodel != null)
+        var tratamiento = await _context.Tratamientos.FindAsync(id);
+        if (tratamiento != null)
         {
-            _context.Tratamientos.Remove(tratamientomodel);
+            _context.Tratamientos.Remove(tratamiento);
         }
 
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool TratamientoModelExists(int? id)
+    private bool TratamientoModelExists(int id)
     {
         return _context.Tratamientos.Any(e => e.Id == id);
     }

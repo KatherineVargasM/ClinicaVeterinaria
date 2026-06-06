@@ -1,8 +1,28 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Gestión Veterinaria";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1 class="display-5" style="color: #3b8a84; font-weight: 300;">Clínica Veterinaria</h1>
+        <p class="text-muted">Seleccione una sección para comenzar a gestionar</p>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a asp-controller="Veterinario" asp-action="Index" class="btn text-white" style="background-color: #51b5ae; padding: 8px 25px; border-radius: 6px; font-weight: 500;">
+            Veterinarios
+        </a>
+        <a asp-controller="Propietario" asp-action="Index" class="btn text-white" style="background-color: #51b5ae; padding: 8px 25px; border-radius: 6px; font-weight: 500;">
+            Propietarios
+        </a>
+        <a asp-controller="Mascota" asp-action="Index" class="btn text-white" style="background-color: #51b5ae; padding: 8px 25px; border-radius: 6px; font-weight: 500;">
+            Mascotas
+        </a>
+        <a asp-controller="CitaMedica" asp-action="Index" class="btn text-white" style="background-color: #51b5ae; padding: 8px 25px; border-radius: 6px; font-weight: 500;">
+            Citas Médicas
+        </a>
+        <a asp-controller="Tratamiento" asp-action="Index" class="btn text-white" style="background-color: #51b5ae; padding: 8px 25px; border-radius: 6px; font-weight: 500;">
+            Tratamientos
+        </a>
+    </div>
 </div>
